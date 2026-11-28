@@ -52,7 +52,10 @@ resource "aws_launch_template" "web" {
   instance_type = var.instance_type
 
   vpc_security_group_ids = [aws_security_group.web.id]
-  user_data              = base64encode(file("${path.module}/bootstrap.sh"))
+  iam_instance_profile {
+    name = aws_iam_instance_profile.web.name
+  }
+  user_data = base64encode(templatefile("${path.module}/bootstrap.sh", { environment = var.environment, region = var.aws_region }))
 
   tag_specifications {
     resource_type = "instance"
@@ -109,6 +112,12 @@ resource "aws_autoscaling_group" "web" {
   target_group_arns         = [aws_lb_target_group.web.arn]
   health_check_type         = "ELB"
   health_check_grace_period = 180 # temps laisse a bootstrap.sh pour installer nginx
+  instance_refresh {
+    strategy = "Rolling"
+    preferences {
+      min_healthy_percentage = 50
+    }
+  }
 
   launch_template {
     id      = aws_launch_template.web.id
