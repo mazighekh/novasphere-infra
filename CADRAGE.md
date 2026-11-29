@@ -1,12 +1,12 @@
 # Fiche de cadrage d'équipe (séance 8)
 
-**Équipe :** Équipe 1 — NovaSphere  **Classe :** 5SRC1
+**Équipe :** Équipe 3 — NovaSphere  **Classe :** 5SRC1
 
 | Membre | Rôle | Compte GitHub |
 |---|---|---|
 | Mazighe KHENNOUS | Référent AWS (Learner Lab de l'équipe), propriétaire des dépôts | `mazighekh` |
-| Rayan ASLA | Référent Git / CI (workflows, protection de `main`, environnement `prod`, relectures) | `rayanasla386@gmail.com` |
-| Hachemi SEBAA | Module « pile web » et sécurité (validations, checkov, `SECURITE.md`) | `hachemisebaa@gmail.com` |
+| Rayan ASLA | Module « pile web » (dépôt du module, tags) et extension `terraform test` ; suppléant AWS | `rynlaa` |
+| Hachemi SEBAA | Référent Git / CI (workflows GitHub Actions, relectures), sécurité (checkov, `SECURITE.md`) et `README.md` | `HachemiSebaa` |
 
 **Learner Lab de l'équipe (référent AWS) :** Mazighe KHENNOUS  **Suppléant :** Rayan ASLA
 
