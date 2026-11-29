@@ -5,8 +5,8 @@
 | Membre | Rôle | Compte GitHub |
 |---|---|---|
 | Mazighe KHENNOUS | Référent AWS (Learner Lab de l'équipe), propriétaire des dépôts | `mazighekh` |
-| Rayan ASLA | Référent Git / CI (workflows, protection de `main`, environnement `prod`, relectures) | `rynlaa` |
-| Hachemi SEBAA | Module « pile web » et sécurité (validations, checkov, `SECURITE.md`) | `HachemiSebaa` |
+| Rayan ASLA | Module « pile web » (dépôt du module, tags) et extension `terraform test` ; suppléant AWS | `rynlaa` |
+| Hachemi SEBAA | Référent Git / CI (workflows GitHub Actions, relectures), sécurité (checkov, `SECURITE.md`) et `README.md` | `HachemiSebaa` |
 
 **Learner Lab de l'équipe (référent AWS) :** Mazighe KHENNOUS  **Suppléant :** Rayan ASLA
 
