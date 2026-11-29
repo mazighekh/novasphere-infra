@@ -3,7 +3,8 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
-terraform.tfvars
+*.tfvars
+!*.tfvars.example
 crash.log
 
 # Ansible : inventaire genere et secrets
