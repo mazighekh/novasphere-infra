@@ -1,63 +1,29 @@
-# Image Debian 12 officielle la plus recente
-data "aws_ami" "debian" {
+# Amazon Linux 2023 : AWS CLI et agent SSM preinstalles
+data "aws_ami" "al2023" {
   most_recent = true
-  owners      = ["136693071363"]
+  owners      = ["amazon"]
 
   filter {
     name   = "name"
-    values = ["debian-12-amd64-*"]
+    values = ["al2023-ami-2023.*-x86_64"]
   }
 
   filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
+    name   = "architecture"
+    values = ["x86_64"]
   }
 }
 
-# IP publique du poste qui execute Terraform
-data "http" "my_ip" {
-  url = "https://api.ipify.org"
-}
-
-locals {
-  my_cidr = "${chomp(data.http.my_ip.response_body)}/32"
-  name    = "novasphere-${var.environment}-${var.owner}"
-}
-
-resource "aws_key_pair" "main" {
-  key_name   = "${local.name}-key"
-  public_key = file(pathexpand(var.ssh_public_key_path))
-}
-
+# Pile web de l'equipe, meme tag en dev et en prod
 module "web" {
-  source = "git::https://github.com/mazighekh/terraform-aws-ec2-server.git?ref=v1.1.0"
+  source = "git::https://github.com/mazighekh/terraform-aws-novasphere-web.git?ref=v1.0.0"
 
-  name                   = "${var.environment}-web"
-  ami_id                 = data.aws_ami.debian.id
-  instance_type          = var.instance_type
-  key_name               = aws_key_pair.main.key_name
-  admin_cidr             = local.my_cidr
-  enable_monitoring_port = true
-  open_ports             = [80]
-}
+  environment           = var.environment
+  vpc_id                = module.vpc.vpc_id
+  subnet_ids            = module.vpc.public_subnets
+  ami_id                = data.aws_ami.al2023.id
+  instance_type         = var.instance_type
+  instance_profile_name = var.instance_profile_name
 
-module "monitoring" {
-  source = "git::https://github.com/mazighekh/terraform-aws-ec2-server.git?ref=v1.1.0"
-
-  name                   = "${var.environment}-monitoring"
-  ami_id                 = data.aws_ami.debian.id
-  instance_type          = var.instance_type
-  key_name               = aws_key_pair.main.key_name
-  admin_cidr             = local.my_cidr
-  enable_monitoring_port = true
-}
-
-# Un inventaire Ansible par environnement
-resource "local_file" "inventory" {
-  filename        = "${path.module}/../../ansible/inventory-${var.environment}.ini"
-  file_permission = "0644"
-  content = templatefile("${path.module}/inventory.tftpl", {
-    web_ip        = module.web.public_ip
-    monitoring_ip = module.monitoring.public_ip
-  })
+  depends_on = [aws_ssm_parameter.db_password] # le secret existe avant le demarrage des instances
 }

@@ -1,4 +1,4 @@
-# Secret ecrit dans Parameter Store sans jamais entrer dans le plan ni le state
+# Secret ecrit en ecriture seule : jamais dans le plan ni dans le state
 resource "aws_ssm_parameter" "db_password" {
   name             = "/novasphere/${var.environment}/db_password"
   type             = "SecureString"

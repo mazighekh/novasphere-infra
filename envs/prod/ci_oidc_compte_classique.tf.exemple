@@ -1,0 +1,31 @@
+# DOCUMENTAIRE, NON APPLIQUE : le Learner Lab refuse la creation du fournisseur OIDC.
+# Sur un vrai compte, GitHub Actions obtient des identifiants temporaires sans aucun secret stocke.
+resource "aws_iam_openid_connect_provider" "github" {
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
+}
+
+data "aws_iam_policy_document" "ci_assume" {
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:mazighekh/novasphere-infra:*"] # seul ce depot peut endosser le role
+    }
+  }
+}
+
+resource "aws_iam_role" "ci" {
+  name               = "novasphere-ci"
+  assume_role_policy = data.aws_iam_policy_document.ci_assume.json
+}

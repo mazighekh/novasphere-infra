@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "novasphere-tfstate-mkh"
+    bucket       = "novasphere-equipe3-tfstate"
     key          = "novasphere/dev/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
