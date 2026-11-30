@@ -6,6 +6,8 @@ name: terraform-apply
 on:
   push:
     branches: [main]
+    paths:
+      - "envs/**"             # un merge de docs (.md) ne redeploie plus rien
   workflow_dispatch: {}
 
 permissions:
