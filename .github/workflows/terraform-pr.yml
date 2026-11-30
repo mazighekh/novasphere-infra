@@ -29,8 +29,10 @@ jobs:
         include:
           - env: dev
             secret: DB_PASSWORD_DEV
+            instance_type: t3.micro
           - env: prod
             secret: DB_PASSWORD_PROD
+            instance_type: t3.small
     defaults:
       run:
         working-directory: envs/${{ matrix.env }}
@@ -42,6 +44,7 @@ jobs:
       TF_IN_AUTOMATION: "true"
       TF_VAR_environment: ${{ matrix.env }}
       TF_VAR_owner: mkh
+      TF_VAR_instance_type: ${{ matrix.instance_type }}   # la CI ne lit pas terraform.tfvars
       TF_VAR_db_password: ${{ secrets[matrix.secret] }}   # variable ephemere : jamais dans le plan
     steps:
       - uses: actions/checkout@v4
