@@ -16,7 +16,7 @@ data "aws_ami" "al2023" {
 
 # Pile web de l'equipe, meme tag en dev et en prod
 module "web" {
-  source = "git::https://github.com/mazighekh/terraform-aws-novasphere-web.git?ref=v1.0.0"
+  source = "git::https://github.com/mazighekh/terraform-aws-novasphere-web.git?ref=v1.1.1"
 
   environment           = var.environment
   vpc_id                = module.vpc.vpc_id
