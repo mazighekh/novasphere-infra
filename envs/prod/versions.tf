@@ -18,6 +18,7 @@ provider "aws" {
       ManagedBy   = "Terraform"
       Owner       = var.owner
       Environment = var.environment
+      Soutenance  = "01-12-2026"
     }
   }
 }
